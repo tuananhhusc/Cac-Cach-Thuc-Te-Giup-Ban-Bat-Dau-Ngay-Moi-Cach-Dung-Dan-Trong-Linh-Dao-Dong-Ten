@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+
+Host: https://tuananhhusc.github.io/Cac-Cach-Thuc-Te-Giup-Ban-Bat-Dau-Ngay-Moi-Cach-Dung-Dan-Trong-Linh-Dao-Dong-Ten
+Sitemap: https://tuananhhusc.github.io/Cac-Cach-Thuc-Te-Giup-Ban-Bat-Dau-Ngay-Moi-Cach-Dung-Dan-Trong-Linh-Dao-Dong-Ten/sitemap.xml
