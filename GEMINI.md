@@ -1,0 +1,7 @@
+# Workspace Rules – Chuyên Khảo Linh Đạo Dòng Tên
+
+1. **Nội dung là bất biến (Single Source of Truth)**: Tệp `content/bao-cao-linh-dao-dong-ten.md` (sao chép nguyên văn từ `KDNM.md`) là nguồn chân lý duy nhất. Không tự ý viết lại, rút gọn, lược bớt hay thêm thắt dữ liệu thần học và nguồn trích dẫn trừ khi người dùng yêu cầu rõ ràng.
+2. **Thẩm mỹ Học thuật × Công giáo (Ignatian Monastic Minimalism)**: Giữ sự trang nghiêm, tĩnh lặng, chuẩn mực chuyên khảo (Warm Ivory `#FAF8F4` / Deep Warm Espresso `#161412`, Deep Jesuit Burgundy `#7A1F2B` / `#C98A92`, Muted Antique Gold `#A67C37` / `#C8A25A`). Không dùng gradient rực rỡ, màu neon hay hiệu ứng chuyển động gây xao nhãng khi đọc dài.
+3. **Tiếng Việt chuẩn**: Chỉ sử dụng các bộ chữ hỗ trợ đầy đủ dấu tiếng Việt qua `next/font/google` (`Newsreader`, `EB Garamond`, `Lora`, `Inter`, `Be Vietnam Pro`) với `subsets: ["vietnamese", "latin"]`.
+4. **Kiến trúc Next.js App Router**: Ưu tiên Server Components cho việc đọc và phân tích Markdown; chỉ tách Client Components (`'use client'`) ở các đảo tương tác tối thiểu (Reading Bar, Sticky TOC, Biểu đồ phổ & Tab lộ trình, Sơ đồ 5 nhịp, Citation Popover, nút Sao chép lời kinh).
+5. **Kiểm chứng bắt buộc**: Sau mỗi thay đổi lớn về giao diện hoặc logic, luôn chạy `npx tsc --noEmit`, `npm run lint`, `npm run build` và xác minh hiển thị thực tế trên trình duyệt (Desktop + Mobile, Light + Dark mode) trước khi báo hoàn thành.

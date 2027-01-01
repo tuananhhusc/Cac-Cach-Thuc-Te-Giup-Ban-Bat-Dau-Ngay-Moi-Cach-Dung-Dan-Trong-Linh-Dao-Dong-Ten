@@ -1,0 +1,278 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-be-vietnam-pro), system-ui, -apple-system, sans-serif;
+
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-callout: var(--bg-callout);
+  --color-hairline: var(--border-hairline);
+  --color-border-strong: var(--border-strong);
+  --color-ink: var(--ink-primary);
+  --color-slate-ink: var(--ink-secondary);
+  --color-muted-ink: var(--ink-muted);
+  --color-burgundy: var(--accent-primary);
+  --color-gold: var(--accent-secondary);
+  --color-gold-ink: var(--accent-secondary-text);
+}
+
+:root {
+  /* Light Mode – Giấy da học thuật (Ignatian Monastic Minimalism) */
+  --bg-canvas: #FAF8F4;
+  --bg-surface: #F3EFE6;
+  --bg-elevated: #FCFBF8;
+  --bg-callout: #F6F2E9;
+  --border-hairline: #E4DDD0;
+  --border-strong: #C9BFA9;
+
+  --ink-primary: #1F1D1A;
+  --ink-secondary: #5C564E;
+  --ink-muted: #676056;
+
+  --accent-primary: #7A1F2B;
+  --accent-primary-soft: rgba(122, 31, 43, 0.08);
+  --on-accent-primary: #FAF8F4;
+
+  --accent-secondary: #A67C37;
+  --accent-secondary-text: #7F5C21; /* 5.73:1 on #FAF8F4, 5.30:1 on #F3EFE6 (WCAG AA) */
+  --accent-secondary-soft: rgba(166, 124, 55, 0.13);
+
+  --accent-monastic: #4A4036;
+
+  --essay-font-size: 1.15625rem; /* 18.5px */
+  --essay-line-height: 1.84;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  /* Dark Mode – Đọc sáng sớm / Đêm khuya (Deep Warm Espresso) */
+  --bg-canvas: #161412;
+  --bg-surface: #1F1C19;
+  --bg-elevated: #1C1916;
+  --bg-callout: #1D1A17;
+  --border-hairline: #312B25;
+  --border-strong: #4B4238;
+
+  --ink-primary: #ECE6DA;
+  --ink-secondary: #B8AFA3;
+  --ink-muted: #9B9184;
+
+  --accent-primary: #C98A92;
+  --accent-primary-soft: rgba(201, 138, 146, 0.13);
+  --on-accent-primary: #161412;
+
+  --accent-secondary: #C8A25A;
+  --accent-secondary-text: #C8A25A; /* 7.67:1 on #161412, 7.08:1 on #1F1C19 (WCAG AAA) */
+  --accent-secondary-soft: rgba(200, 162, 90, 0.15);
+
+  --accent-monastic: #A69582;
+
+  color-scheme: dark;
+}
+
+[data-font-size="sm"] {
+  --essay-font-size: 1.0625rem; /* 17px */
+}
+
+[data-font-size="md"] {
+  --essay-font-size: 1.15625rem; /* 18.5px */
+}
+
+[data-font-size="lg"] {
+  --essay-font-size: 1.28125rem; /* 20.5px */
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-serif);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+::selection {
+  background-color: var(--accent-secondary-soft);
+  color: var(--ink-primary);
+}
+
+/* Long-form Academic Essay Typography */
+.essay-prose {
+  font-family: var(--font-serif);
+  font-size: var(--essay-font-size);
+  line-height: var(--essay-line-height);
+  color: var(--ink-primary);
+  font-kerning: normal;
+  font-variant-numeric: oldstyle-nums;
+}
+
+.essay-prose p {
+  margin-bottom: 1.5em;
+  overflow-wrap: break-word;
+}
+
+.essay-prose em {
+  font-style: italic;
+}
+
+/* Illuminated Manuscript Drop Cap */
+.essay-drop-cap::first-letter {
+  float: left;
+  font-family: var(--font-serif);
+  font-size: 4.1em;
+  line-height: 0.78;
+  font-weight: 500;
+  color: var(--accent-primary);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: inset 0 0 0 2px var(--bg-canvas), inset 0 0 0 3px var(--accent-secondary-soft);
+  padding: 0.14em 0.18em 0.12em;
+  margin-right: 0.24em;
+  margin-top: 0.08em;
+  margin-bottom: 0.04em;
+}
+
+@media (max-width: 639px) {
+  .essay-drop-cap::first-letter {
+    font-size: 3.35em;
+    padding: 0.12em 0.15em 0.1em;
+    margin-right: 0.2em;
+    margin-top: 0.06em;
+  }
+}
+
+/* Latin & Theological Terms */
+.theological-term {
+  font-style: italic;
+  letter-spacing: 0.008em;
+}
+
+.latin-term {
+  font-style: italic;
+  letter-spacing: 0.015em;
+  color: var(--ink-primary);
+}
+
+/* Double Typographic Book Rules (16th-century Jesuit Press & Oxford Monographs) */
+.book-rule-double-top {
+  border-top: 2px solid var(--accent-primary);
+  box-shadow: inset 0 4px 0 0 var(--bg-canvas), inset 0 5px 0 0 var(--accent-secondary);
+}
+
+.book-plate {
+  border-top: 1.5px solid var(--border-strong);
+  border-bottom: 1.5px solid var(--border-strong);
+  background-color: var(--bg-elevated);
+}
+
+/* Breviary Prayer Plate (double inset archival hairline) */
+.breviary-plate {
+  position: relative;
+  background-color: var(--bg-callout);
+  border: 1px solid var(--border-strong);
+  box-shadow: inset 0 0 0 4px var(--bg-callout), inset 0 0 0 5px var(--border-hairline);
+}
+
+/* Reference highlight on jump */
+:target {
+  scroll-margin-top: 5.5rem;
+}
+
+.ref-item:target {
+  background-color: var(--accent-secondary-soft);
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Academic Print / PDF Stylesheet */
+@media print {
+  :root,
+  [data-theme="dark"] {
+    --bg-canvas: #ffffff !important;
+    --bg-surface: #f9f8f6 !important;
+    --bg-elevated: #ffffff !important;
+    --bg-callout: #faf9f6 !important;
+    --border-hairline: #d4d0c8 !important;
+    --border-strong: #9e978c !important;
+    --ink-primary: #111111 !important;
+    --ink-secondary: #3f3d39 !important;
+    --ink-muted: #59554f !important;
+    --accent-primary: #631822 !important;
+    --accent-secondary: #825f24 !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 11pt !important;
+    line-height: 1.65 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-full-width {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+}
