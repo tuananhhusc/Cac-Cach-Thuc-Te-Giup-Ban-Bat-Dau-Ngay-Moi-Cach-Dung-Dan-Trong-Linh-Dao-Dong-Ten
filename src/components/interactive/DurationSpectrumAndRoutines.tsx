@@ -84,7 +84,7 @@ export function DurationSpectrumAndRoutines() {
   }
 
   return (
-    <figure className="book-plate print-avoid-break my-12 px-5 py-7 sm:px-8 sm:py-9">
+    <figure className="book-plate print-avoid-break my-8 px-5 py-6 sm:px-7 sm:py-7">
       {/* Archival Plate Header */}
       <div className="border-b border-hairline pb-5">
         <p className="mb-1.5 font-serif text-[14px] italic text-gold-ink">

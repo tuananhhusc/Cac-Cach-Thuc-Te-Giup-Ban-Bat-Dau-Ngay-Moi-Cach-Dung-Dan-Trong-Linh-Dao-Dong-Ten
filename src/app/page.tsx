@@ -69,12 +69,12 @@ export default function HomePage() {
       {/* Top Minimalist Reading Progress & Controls */}
       <ReadingBar essayTitle={essay.title} />
 
-      {/* 2-Column Academic Monograph Grid (Desktop: Fixed Sticky TOC + Wide Content) -> 1-Column (Mobile) */}
-      <div className="mx-auto max-w-[1180px] px-4 pb-28 pt-7 sm:px-6 lg:grid lg:grid-cols-[260px_minmax(0,1fr)] lg:items-start lg:gap-12 lg:px-8 lg:pb-24 lg:pt-12 xl:gap-16">
+      {/* 2-Column Academic Monograph Grid (Desktop: Fixed Sticky TOC + Symmetrical Full-Measure Content) -> 1-Column (Mobile) */}
+      <div className="mx-auto max-w-[1300px] px-4 pb-24 pt-5 sm:px-6 lg:grid lg:grid-cols-[255px_minmax(0,1fr)] lg:items-start lg:gap-10 lg:px-8 lg:pb-20 lg:pt-8 xl:grid-cols-[265px_minmax(0,1fr)] xl:gap-12">
         {/* Left Fixed Sticky Table of Contents (Desktop) */}
         <aside
           aria-label="Mục lục chuyên khảo"
-          className="no-print hidden lg:sticky lg:top-20 lg:block lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto lg:pr-3"
+          className="no-print hidden lg:sticky lg:top-16 lg:block lg:max-h-[calc(100vh-5rem)] lg:overflow-y-auto lg:pr-4"
         >
           <TableOfContents items={essay.toc} variant="desktop" />
         </aside>
@@ -83,7 +83,7 @@ export default function HomePage() {
         <main
           id="noi-dung-chinh"
           tabIndex={-1}
-          className="print-full-width min-w-0 w-full max-w-[820px] focus:outline-none"
+          className="print-full-width min-w-0 w-full focus:outline-none"
         >
           {/* Mobile Collapsible Table of Contents + Floating Quick-Nav Drawer */}
           <TableOfContents items={essay.toc} variant="mobile" />
@@ -102,9 +102,7 @@ export default function HomePage() {
               referencesById={essay.referencesById}
             />
 
-            <div className="max-w-[68ch]">
-              <OrnamentalDivider variant="end" />
-            </div>
+            <OrnamentalDivider variant="end" />
 
             <BibliographySection references={essay.references} />
           </article>

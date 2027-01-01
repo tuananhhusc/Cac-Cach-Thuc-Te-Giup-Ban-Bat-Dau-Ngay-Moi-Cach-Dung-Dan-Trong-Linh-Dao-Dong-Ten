@@ -15,7 +15,7 @@ export function AcademicTable({
   referencesById,
 }: AcademicTableProps) {
   return (
-    <figure className="print-avoid-break my-11">
+    <figure className="print-avoid-break my-8">
       <figcaption className="mb-3.5 font-serif text-[15px] italic text-slate-ink">
         {caption}
       </figcaption>

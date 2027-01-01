@@ -108,7 +108,7 @@ export function OrnamentalDivider({
       <div
         role="separator"
         aria-hidden="true"
-        className={`my-16 flex flex-col items-center gap-3.5 ${className}`}
+        className={`my-11 flex flex-col items-center gap-3 ${className}`}
       >
         <div className="flex w-full max-w-[260px] items-center justify-center gap-4">
           <span className="h-px flex-1 bg-border-strong/70" />
@@ -129,7 +129,7 @@ export function OrnamentalDivider({
     <div
       role="separator"
       aria-hidden="true"
-      className={`my-12 flex items-center gap-3.5 ${className}`}
+      className={`my-7 flex items-center gap-3.5 ${className}`}
     >
       <span className="h-px w-8 bg-gold/60" />
       <MonasticCrossIcon className="h-3.5 w-3.5 text-burgundy/80" />

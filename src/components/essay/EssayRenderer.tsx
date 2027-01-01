@@ -25,8 +25,8 @@ export function EssayRenderer({ blocks, referencesById }: EssayRendererProps) {
               key={index}
               className={
                 isOpening
-                  ? "essay-drop-cap max-w-[68ch] text-[1.04em] leading-[1.88] text-ink"
-                  : "max-w-[68ch] text-ink"
+                  ? "essay-drop-cap text-[1.03em] leading-[1.82] text-ink"
+                  : "text-ink"
               }
             >
               <InlineRenderer
@@ -40,16 +40,16 @@ export function EssayRenderer({ blocks, referencesById }: EssayRendererProps) {
         if (block.type === "heading") {
           if (block.level === 2) {
             return (
-              <div key={block.id} className="mt-14 max-w-[68ch]">
-                <OrnamentalDivider variant="chapter" className="my-10" />
+              <div key={block.id} className="mt-10">
+                <OrnamentalDivider variant="chapter" className="my-7" />
                 {block.romanNumeral ? (
-                  <p className="mb-1.5 font-serif text-[14px] italic text-gold-ink">
+                  <p className="mb-1 font-serif text-[14px] italic text-gold-ink">
                     Phần {block.romanNumeral}
                   </p>
                 ) : null}
                 <h2
                   id={block.id}
-                  className="mb-6 font-serif text-[1.68rem] font-medium leading-[1.24] tracking-[-0.015em] text-burgundy sm:text-[1.95rem]"
+                  className="mb-4 font-serif text-[1.65rem] font-medium leading-[1.24] tracking-[-0.015em] text-burgundy sm:text-[1.9rem]"
                 >
                   {block.text}
                 </h2>
@@ -61,7 +61,7 @@ export function EssayRenderer({ blocks, referencesById }: EssayRendererProps) {
             <h3
               key={block.id}
               id={block.id}
-              className="mb-4 mt-11 max-w-[68ch] border-l-2 border-gold/75 pl-4 font-serif text-[1.32rem] font-medium leading-[1.32] text-ink sm:text-[1.45rem]"
+              className="mb-3.5 mt-8 border-l-2 border-gold/75 pl-4 font-serif text-[1.3rem] font-medium leading-[1.32] text-ink sm:text-[1.42rem]"
             >
               {block.text}
             </h3>
@@ -70,7 +70,7 @@ export function EssayRenderer({ blocks, referencesById }: EssayRendererProps) {
 
         if (block.type === "paragraph") {
           return (
-            <p key={index} className="max-w-[68ch]">
+            <p key={index}>
               <InlineRenderer
                 nodes={block.inlines}
                 referencesById={referencesById}
@@ -81,7 +81,7 @@ export function EssayRenderer({ blocks, referencesById }: EssayRendererProps) {
 
         if (block.type === "paragraph-with-scripture") {
           return (
-            <div key={index} className="max-w-[68ch]">
+            <div key={index}>
               <p>
                 <InlineRenderer
                   nodes={block.beforeInlines}
@@ -113,12 +113,12 @@ export function EssayRenderer({ blocks, referencesById }: EssayRendererProps) {
           return (
             <ol
               key={index}
-              className="my-8 max-w-[68ch] divide-y divide-hairline/70 border-y border-hairline"
+              className="my-6 divide-y divide-hairline/70 border-y border-hairline"
             >
               {block.items.map((step) => (
                 <li
                   key={step.number}
-                  className="grid grid-cols-[2rem_minmax(0,1fr)] gap-3 py-5 sm:grid-cols-[2.5rem_minmax(0,1fr)]"
+                  className="grid grid-cols-[1.85rem_minmax(0,1fr)] gap-3 py-4 sm:grid-cols-[2.25rem_minmax(0,1fr)]"
                 >
                   <span
                     aria-hidden="true"
@@ -172,27 +172,25 @@ export function EssayRenderer({ blocks, referencesById }: EssayRendererProps) {
 
         if (block.type === "short-prayers") {
           return (
-            <div key={index} className="max-w-[68ch]">
-              <ShortPrayerCards
-                items={block.items}
-                referencesById={referencesById}
-              />
-            </div>
+            <ShortPrayerCards
+              key={index}
+              items={block.items}
+              referencesById={referencesById}
+            />
           );
         }
 
         if (block.type === "liturgical-callout") {
           return (
-            <div key={index} className="max-w-[68ch]">
-              <LiturgicalCallout
-                variant={block.variant}
-                label={block.label}
-                sourceNote={block.sourceNote}
-                inlines={block.inlines}
-                copyText={block.copyText}
-                referencesById={referencesById}
-              />
-            </div>
+            <LiturgicalCallout
+              key={index}
+              variant={block.variant}
+              label={block.label}
+              sourceNote={block.sourceNote}
+              inlines={block.inlines}
+              copyText={block.copyText}
+              referencesById={referencesById}
+            />
           );
         }
 
@@ -218,10 +216,7 @@ export function EssayRenderer({ blocks, referencesById }: EssayRendererProps) {
 
         if (block.type === "unordered-list") {
           return (
-            <ul
-              key={index}
-              className="my-6 max-w-[68ch] list-disc space-y-2.5 pl-6"
-            >
+            <ul key={index} className="my-5 list-disc space-y-2 pl-6">
               {block.items.map((item, iIdx) => (
                 <li key={iIdx}>
                   <InlineRenderer

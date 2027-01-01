@@ -41,8 +41,8 @@
 
   --accent-monastic: #4A4036;
 
-  --essay-font-size: 1.15625rem; /* 18.5px */
-  --essay-line-height: 1.84;
+  --essay-font-size: 1.1875rem; /* 19px */
+  --essay-line-height: 1.8;
   color-scheme: light;
 }
 
@@ -77,11 +77,11 @@
 }
 
 [data-font-size="md"] {
-  --essay-font-size: 1.15625rem; /* 18.5px */
+  --essay-font-size: 1.1875rem; /* 19px */
 }
 
 [data-font-size="lg"] {
-  --essay-font-size: 1.28125rem; /* 20.5px */
+  --essay-font-size: 1.3125rem; /* 21px */
 }
 
 html {
@@ -128,7 +128,7 @@ h3 {
 }
 
 .essay-prose p {
-  margin-bottom: 1.5em;
+  margin-bottom: 1.25em;
   overflow-wrap: break-word;
 }
 

@@ -157,7 +157,7 @@ export function ReadingBar({
         />
       </div>
 
-      <div className="mx-auto flex h-12 max-w-[1180px] items-center justify-between gap-2 px-4 sm:h-11 sm:gap-3 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-12 max-w-[1300px] items-center justify-between gap-2 px-4 sm:h-11 sm:gap-3 sm:px-6 lg:px-8">
         {/* Left Running Head */}
         <a
           href="#top"

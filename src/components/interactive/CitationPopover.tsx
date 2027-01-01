@@ -132,7 +132,7 @@ export function CitationPopover({
           aria-expanded={open}
           aria-controls={popoverId}
           aria-label={`Xem nguồn trích dẫn số ${id}`}
-          className="cursor-pointer px-1 py-0.5 tabular-nums text-burgundy transition-colors hover:bg-[var(--accent-primary-soft)] focus-visible:bg-[var(--accent-primary-soft)] active:opacity-70"
+          className="cursor-pointer px-0.5 py-0.5 tabular-nums text-burgundy transition-colors hover:bg-[var(--accent-primary-soft)] focus-visible:bg-[var(--accent-primary-soft)] active:opacity-70"
         >
           [{id}]
         </button>

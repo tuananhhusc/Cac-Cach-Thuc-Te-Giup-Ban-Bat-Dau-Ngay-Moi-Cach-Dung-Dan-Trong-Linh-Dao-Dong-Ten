@@ -31,7 +31,7 @@ export function LiturgicalCallout({
 }: LiturgicalCalloutProps) {
   if (variant === "suscipe") {
     return (
-      <figure className="breviary-plate print-avoid-break my-10 px-6 py-8 sm:px-11 sm:py-10">
+      <figure className="breviary-plate print-avoid-break my-7 px-6 py-6 sm:px-9 sm:py-7">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-3.5">
           <div className="flex items-center gap-2.5">
             <MonasticCrossIcon className="h-4 w-4 text-burgundy" />
@@ -70,7 +70,7 @@ export function LiturgicalCallout({
 
   if (variant === "maxim") {
     return (
-      <figure className="print-avoid-break my-6 border-l-2 border-burgundy py-1.5 pl-5 sm:pl-7">
+      <figure className="print-avoid-break my-4 border-l-2 border-burgundy py-1 pl-5 sm:pl-6">
         <blockquote className="font-serif text-[1.16em] italic leading-[1.68] text-burgundy">
           {inlines ? (
             <InlineRenderer nodes={inlines} referencesById={referencesById} />
@@ -87,7 +87,7 @@ export function LiturgicalCallout({
 
   // Open contemplative Scripture verse (Ac 3, 22 và 23)
   return (
-    <figure className="print-avoid-break my-11 border-y border-hairline py-8 text-center sm:px-8">
+    <figure className="print-avoid-break my-8 border-y border-hairline py-6 text-center sm:px-8">
       <div className="mb-3.5 flex items-center justify-center gap-3.5">
         <span className="h-px w-10 bg-gold/60" aria-hidden="true" />
         <MonasticCrossIcon className="h-4 w-4 text-burgundy" />
@@ -131,9 +131,9 @@ export function ShortPrayerCards({
   referencesById,
 }: ShortPrayerCardsProps) {
   return (
-    <ol className="print-avoid-break my-8 divide-y divide-hairline border-y border-border-strong/70">
+    <ol className="print-avoid-break my-6 divide-y divide-hairline border-y border-border-strong/70">
       {items.map((item, index) => (
-        <li key={index} className="py-5">
+        <li key={index} className="py-4">
           <div className="flex items-baseline justify-between gap-3">
             <div className="flex items-baseline gap-3">
               <span className="font-serif text-base italic text-burgundy">
